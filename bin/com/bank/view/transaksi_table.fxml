@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="640.0" prefWidth="980.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bank.controller.TransaksiTableController">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+   <children>
+      <Label styleClass="form-title" text="Data Transaksi" />
+      <GridPane hgap="10.0" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="110.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints minWidth="110.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <Label text="No. Referensi" GridPane.rowIndex="0" />
+            <TextField fx:id="noReferensiField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Tanggal / Waktu" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="tanggalWaktuField" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+            <Label text="Jenis Transaksi" GridPane.rowIndex="1" />
+            <ComboBox fx:id="jenisTransaksiComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Nama Bank Tujuan" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="namaBankTujuanField" maxWidth="Infinity" promptText="Contoh: MANDIRI" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Label text="Nominal" GridPane.rowIndex="2" />
+            <TextField fx:id="nominalField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Berita" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <TextField fx:id="beritaField" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+            <Label text="Rekening Pengirim" GridPane.rowIndex="3" />
+            <TextField fx:id="pengirimField" editable="false" maxWidth="Infinity" promptText="Otomatis dari akun yang login" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Rekening Penerima" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <TextField fx:id="penerimaField" maxWidth="Infinity" promptText="Masukkan nomor rekening tujuan" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+            <Label text="Mata Uang" GridPane.rowIndex="4" />
+            <TextField fx:id="mataUangField" maxWidth="Infinity" promptText="Contoh: IDR" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Nama Penerima" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+            <TextField fx:id="namaPenerimaField" maxWidth="Infinity" promptText="Masukkan nama penerima" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+            <!-- [BARU] Saldo customer -->
+            <Label text="Saldo Tersedia" GridPane.rowIndex="5" />
+            <TextField fx:id="saldoField" editable="false" maxWidth="Infinity" style="-fx-font-weight: bold;" promptText="Saldo rekening pengirim" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+         </children>
+      </GridPane>
+      <HBox spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleSubmit" text="Submit" />
+            <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleRefresh" text="Refresh" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label styleClass="form-title" text="History Transaksi" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="historyCount" styleClass="history-count" />
+         </children>
+      </HBox>
+      <ScrollPane fx:id="historyScrollPane" fitToWidth="true" hbarPolicy="NEVER" styleClass="history-scroll" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox fx:id="historyList" spacing="10.0" styleClass="history-list">
+               <padding>
+                  <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+      <Label fx:id="lblStatus" wrapText="true" />
+   </children>
+</VBox>

@@ -1,0 +1,244 @@
+/* Tema dashboard - Grub Nexa */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-accent: #dc1f26;
+    -fx-base: #f7f8fb;
+    -fx-background: #f7f8fb;
+    -fx-control-inner-background: white;
+    -fx-focus-color: #dc1f26;
+    -fx-faint-focus-color: rgba(220, 31, 38, 0.18);
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #111521 0%, #171927 55%, #252130 100%);
+    -fx-border-color: transparent #dc1f26 transparent transparent;
+    -fx-border-width: 0 3 0 0;
+}
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 4 0;
+    -fx-border-color: transparent transparent #dc1f26 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+.sidebar-user {
+    -fx-text-fill: #f2f3f7;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.sidebar-button {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #f7f7fa;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(255, 255, 255, 0.11);
+    -fx-border-radius: 8;
+    -fx-padding: 9 12 9 12;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.sidebar-button:hover {
+    -fx-background-color: #dc1f26;
+    -fx-border-color: #ef4349;
+}
+.sidebar .separator .line {
+    -fx-border-color: rgba(255, 255, 255, 0.16);
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Tombol aksi (Submit / Update / Delete / Sign In) */
+.btn-primary {
+    -fx-background-color: #dc1f26;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 8 22 8 22;
+    -fx-cursor: hand;
+}
+.btn-primary:hover {
+    -fx-background-color: #b70f17;
+}
+.button {
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+/* Form login */
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff 0%, #fff5f5 100%);
+    -fx-border-color: #dc1f26;
+    -fx-border-width: 0 0 5 0;
+}
+.login-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #181b27;
+}
+.login-logo {
+    -fx-effect: dropshadow(gaussian, rgba(220,31,38,0.16), 12, 0.12, 0, 4);
+}
+.status-error {
+    -fx-text-fill: #b70f17;
+}
+
+/* Judul form di dalam tab */
+.form-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #181b27;
+    -fx-border-color: transparent transparent #dc1f26 transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 0 0 6 0;
+}
+
+.required-note {
+    -fx-text-fill: #747781;
+    -fx-font-size: 11px;
+}
+
+/* Tab dan konten */
+.tab-pane {
+    -fx-background-color: #f7f8fb;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #eceef4;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 8 14 8 14;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #dc1f26 transparent transparent transparent;
+    -fx-border-width: 3 0 0 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #b70f17;
+    -fx-font-weight: bold;
+}
+.tab-pane > .tab-header-area .tab-header-background {
+    -fx-background-color: #e8eaf0;
+}
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e1e3e9;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.table-view .column-header-background {
+    -fx-background-color: #181b27;
+    -fx-background-radius: 8 8 0 0;
+}
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #353846 transparent transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell:selected {
+    -fx-background-color: #fde8e9;
+    -fx-text-background-color: #181b27;
+}
+.text-field,
+.password-field {
+    -fx-background-radius: 7;
+    -fx-border-color: #d8dae2;
+    -fx-border-radius: 7;
+}
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #dc1f26;
+}
+
+/* Riwayat transaksi */
+.history-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+.history-scroll > .viewport {
+    -fx-background-color: #f7f8fb;
+    -fx-background-radius: 8;
+}
+.history-list {
+    -fx-background-color: #f7f8fb;
+}
+.history-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e1e7ef;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+.history-card:hover {
+    -fx-border-color: #dc1f26;
+}
+.history-reference {
+    -fx-text-fill: #526579;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.history-status {
+    -fx-background-color: #eef1f5;
+    -fx-background-radius: 12;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.history-status-success {
+    -fx-background-color: #e5f5ec;
+    -fx-text-fill: #247a48;
+}
+.history-status-failure {
+    -fx-background-color: #fdebea;
+    -fx-text-fill: #b33a32;
+}
+.history-amount {
+    -fx-text-fill: #181b27;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.history-party {
+    -fx-background-color: #fff7f7;
+    -fx-background-radius: 6;
+    -fx-padding: 10;
+}
+.history-party-title {
+    -fx-text-fill: #7a8998;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.history-party-name {
+    -fx-text-fill: #181b27;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.history-party-account {
+    -fx-text-fill: #6a7888;
+    -fx-font-size: 11px;
+}
+.history-arrow {
+    -fx-text-fill: #dc1f26;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.history-detail {
+    -fx-text-fill: #687889;
+    -fx-font-size: 11px;
+}
+.history-count {
+    -fx-background-color: #fde8e9;
+    -fx-background-radius: 12;
+    -fx-text-fill: #b70f17;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10 4 10;
+}
+.history-empty {
+    -fx-text-fill: #788797;
+    -fx-font-size: 13px;
+    -fx-padding: 24;
+}

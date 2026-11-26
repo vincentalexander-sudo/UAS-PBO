@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bank.controller.RekeningMenuController">
+   <tabs>
+      <Tab text="Semua Rekening">
+         <content>
+            <fx:include fx:id="rekeningSemua" source="rekening_table.fxml" />
+         </content>
+      </Tab>
+      <Tab text="Rekening Bank">
+         <content>
+            <fx:include fx:id="rekeningBank" source="rekening_bank_table.fxml" />
+         </content>
+      </Tab>
+      <Tab text="Virtual Account">
+         <content>
+            <fx:include fx:id="virtualAccount" source="virtual_account_table.fxml" />
+         </content>
+      </Tab>
+   </tabs>
+</TabPane>

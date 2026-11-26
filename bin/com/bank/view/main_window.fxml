@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1200.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bank.controller.DashboardController">
+   <left>
+      <VBox prefWidth="210.0" spacing="12.0" styleClass="sidebar">
+         <padding>
+            <Insets bottom="20.0" left="16.0" right="16.0" top="24.0" />
+         </padding>
+         <children>
+            <Label styleClass="sidebar-title" text="BANK HUB" />
+            <Separator />
+            <Button fx:id="btnCustomer" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleOpenCustomer" styleClass="sidebar-button" text="Kelola Customer" />
+            <Button fx:id="btnPerson" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleOpenPerson" styleClass="sidebar-button" text="Kelola Person" />
+            <Button fx:id="btnRekening" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleOpenRekening" styleClass="sidebar-button" text="Kelola Rekening" />
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleOpenTransaksi" styleClass="sidebar-button" text="Kelola Transaksi" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Separator />
+            <Label fx:id="lblUser" styleClass="sidebar-user" wrapText="true" />
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleLogout" styleClass="sidebar-button" text="Logout" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <TabPane fx:id="tabPane" tabClosingPolicy="ALL_TABS" />
+   </center>
+</BorderPane>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefWidth="460.0" spacing="14.0" styleClass="login-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bank.controller.LoginController">
+   <padding>
+      <Insets bottom="36.0" left="36.0" right="36.0" top="36.0" />
+   </padding>
+   <children>
+      <ImageView fitHeight="150.0" fitWidth="270.0" preserveRatio="true" smooth="true" styleClass="login-logo">
+         <image>
+            <Image url="@nexa-logo.png" />
+         </image>
+      </ImageView>
+      <Label styleClass="login-title" text="Account Login" />
+      <GridPane hgap="12.0" vgap="14.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="80.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <Label text="Username:" GridPane.rowIndex="0" />
+            <TextField fx:id="usernameField" promptText="Enter username" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Password:" GridPane.rowIndex="1" />
+            <PasswordField fx:id="passwordField" onAction="#handleSignIn" promptText="Enter password" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         </children>
+      </GridPane>
+      <Button defaultButton="true" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleSignIn" styleClass="btn-primary" text="Sign In" />
+      <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleSignUp" text="Create Account" />
+      <Label fx:id="lblStatus" styleClass="status-error" wrapText="true" />
+   </children>
+</VBox>
