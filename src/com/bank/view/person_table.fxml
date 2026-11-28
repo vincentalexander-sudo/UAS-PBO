@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="560.0" prefWidth="760.0" spacing="12.0" stylesheets="@style.css"
+<VBox prefHeight="560.0" prefWidth="760.0" spacing="12.0" stylesheets="@../style.css"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.bank.controller.PersonTableController">
     <padding>
@@ -19,7 +19,7 @@
     </padding>
     <children>
         <Label styleClass="form-title" text="Data Person" />
-        <Label styleClass="required-note" text="Form ini mengelola data dasar person; menambahkan person tidak membuat akun customer." wrapText="true" />
+        <Label styleClass="required-note" text="Form ini mengelola data dasar person; menambahkan person tidak membuat akun customer. Untuk membuat akun, buka menu Kelola Customer lalu pilih person ini pada &quot;Dari Person&quot;." wrapText="true" />
         <GridPane hgap="10.0" vgap="8.0">
             <columnConstraints>
                 <ColumnConstraints minWidth="70.0" />
@@ -43,8 +43,6 @@
                 <Button mnemonicParsing="false" onAction="#handleSubmit" styleClass="btn-primary" text="Tambah" />
                 <Button mnemonicParsing="false" onAction="#handleUpdate" styleClass="btn-primary" text="Ubah" />
                 <Button mnemonicParsing="false" onAction="#handleDelete" styleClass="btn-primary" text="Hapus" />
-                <Button mnemonicParsing="false" onAction="#handleRefresh" styleClass="btn-primary" text="Refresh" />
-                <Button mnemonicParsing="false" onAction="#clearForm" text="Bersihkan" />
             </children>
         </HBox>
         <TableView fx:id="personTable" VBox.vgrow="ALWAYS">

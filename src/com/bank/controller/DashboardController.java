@@ -101,7 +101,8 @@ public class DashboardController {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW + fxmlFile));
                 Parent isi = loader.load();
-                tab = new Tab(judul, isi);
+                Tab tabBaru = new Tab(judul, isi);
+                tab = tabBaru;
                 Object controller = loader.getController();
                 if (controller instanceof RekeningMenuController) {
                     rekeningController = (RekeningMenuController) controller;
@@ -112,6 +113,23 @@ public class DashboardController {
                         if (rekeningController != null) {
                             rekeningController.refresh();
                         }
+                    });
+                }
+
+                // Tanpa tombol Refresh: data dimuat ulang otomatis setiap tab dipilih kembali.
+                // Pemilihan pertama dilewati karena controller sudah memuat data saat dibuat.
+                Runnable muatUlang = pemuatUlang(controller);
+                if (muatUlang != null) {
+                    boolean[] pemilihanAwal = { true };
+                    tabBaru.setOnSelectionChanged(e -> {
+                        if (!tabBaru.isSelected()) {
+                            return;
+                        }
+                        if (pemilihanAwal[0]) {
+                            pemilihanAwal[0] = false;
+                            return;
+                        }
+                        muatUlang.run();
                     });
                 }
 
@@ -129,6 +147,22 @@ public class DashboardController {
             }
         }
         tabPane.getSelectionModel().select(tab);
+    }
+
+    private Runnable pemuatUlang(Object controller) {
+        if (controller instanceof CustomerTableController) {
+            return ((CustomerTableController) controller)::refresh;
+        }
+        if (controller instanceof PersonTableController) {
+            return ((PersonTableController) controller)::refresh;
+        }
+        if (controller instanceof RekeningMenuController) {
+            return ((RekeningMenuController) controller)::refresh;
+        }
+        if (controller instanceof TransaksiTableController) {
+            return ((TransaksiTableController) controller)::refresh;
+        }
+        return null;
     }
 
     private boolean isAdmin() {

@@ -11,5 +11,7 @@ if errorlevel 1 goto :eof
 rem File FXML dan CSS harus ikut berada di folder bin
 if not exist bin\com\bank\view mkdir bin\com\bank\view
 xcopy /y /q "src\com\bank\view\*.*" "bin\com\bank\view\" >nul
+xcopy /y /q "src\com\bank\style.css" "bin\com\bank\" >nul
+xcopy /y /q "src\com\bank\nexa-logo.png" "bin\com\bank\" >nul
 
 java --module-path "%JFX%" --add-modules javafx.controls,javafx.fxml -cp "bin;%LIBS%" App

@@ -26,20 +26,22 @@
             <ColumnConstraints hgrow="ALWAYS" />
          </columnConstraints>
          <children>
-            <Label text="Kode" GridPane.rowIndex="0" />
-            <TextField fx:id="kodeField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-            <Label text="Nama" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-            <TextField fx:id="namaField" GridPane.columnIndex="3" GridPane.rowIndex="0" />
-            <Label text="No. HP" GridPane.rowIndex="1" />
-            <TextField fx:id="noHPField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Alamat" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-            <TextField fx:id="alamatField" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-            <Label text="Username" GridPane.rowIndex="2" />
-            <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <Label text="Password" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-            <PasswordField fx:id="passwordField" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-            <Label text="Role" GridPane.rowIndex="3" />
-            <ComboBox fx:id="roleComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Dari Person" GridPane.rowIndex="0" />
+            <ComboBox fx:id="personComboBox" maxWidth="Infinity" promptText="(opsional) pilih person yang belum punya akun" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="0" />
+            <Label text="Kode" GridPane.rowIndex="1" />
+            <TextField fx:id="kodeField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Nama" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="namaField" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Label text="No. HP" GridPane.rowIndex="2" />
+            <TextField fx:id="noHPField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Alamat" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <TextField fx:id="alamatField" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+            <Label text="Username" GridPane.rowIndex="3" />
+            <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Password" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <PasswordField fx:id="passwordField" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+            <Label text="Role" GridPane.rowIndex="4" />
+            <ComboBox fx:id="roleComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
          </children>
       </GridPane>
       <HBox spacing="10.0">
@@ -47,7 +49,6 @@
             <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleSubmit" text="Submit" />
             <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleUpdate" text="Update" />
             <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleDelete" text="Delete" />
-            <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleRefresh" text="Refresh" />
          </children>
       </HBox>
       <TableView fx:id="customerTable" VBox.vgrow="ALWAYS" />

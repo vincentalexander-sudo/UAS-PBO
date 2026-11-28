@@ -32,8 +32,8 @@
             <TextField fx:id="tanggalWaktuField" GridPane.columnIndex="3" GridPane.rowIndex="0" />
             <Label text="Jenis Transaksi" GridPane.rowIndex="1" />
             <ComboBox fx:id="jenisTransaksiComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Nama Bank Tujuan" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-            <TextField fx:id="namaBankTujuanField" maxWidth="Infinity" promptText="Contoh: MANDIRI" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Label text="Bank / Payment Tujuan" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="namaBankTujuanField" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1" />
             <Label text="Nominal" GridPane.rowIndex="2" />
             <TextField fx:id="nominalField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <Label text="Berita" GridPane.columnIndex="2" GridPane.rowIndex="2" />
@@ -46,7 +46,7 @@
             <TextField fx:id="mataUangField" maxWidth="Infinity" promptText="Contoh: IDR" GridPane.columnIndex="1" GridPane.rowIndex="4" />
             <Label text="Nama Penerima" GridPane.columnIndex="2" GridPane.rowIndex="4" />
             <TextField fx:id="namaPenerimaField" maxWidth="Infinity" promptText="Masukkan nama penerima" GridPane.columnIndex="3" GridPane.rowIndex="4" />
-            <!-- [BARU] Saldo customer -->
+            <!-- Saldo customer -->
             <Label text="Saldo Tersedia" GridPane.rowIndex="5" />
             <TextField fx:id="saldoField" editable="false" maxWidth="Infinity" style="-fx-font-weight: bold;" promptText="Saldo rekening pengirim" GridPane.columnIndex="1" GridPane.rowIndex="5" />
          </children>
@@ -54,7 +54,6 @@
       <HBox spacing="10.0">
          <children>
             <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleSubmit" text="Submit" />
-            <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleRefresh" text="Refresh" />
          </children>
       </HBox>
       <HBox alignment="CENTER_LEFT" spacing="10.0">

@@ -1,6 +1,9 @@
 package com.bank.controller;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 import com.bank.database.CustomerDAO;
 import com.bank.database.RekeningBankDAO;
@@ -30,7 +33,7 @@ public class RekeningBankTableController {
     @FXML
     private TextField saldoField;
     @FXML
-    private ComboBox<String> mataUangComboBox;
+    private TextField mataUangField;
     @FXML
     private TextField namaBankField;
     @FXML
@@ -46,9 +49,6 @@ public class RekeningBankTableController {
 
     @FXML
     private void initialize() {
-        mataUangComboBox.setItems(FXCollections.observableArrayList("IDR", "USD", "EUR", "SGD", "JPY"));
-        mataUangComboBox.getSelectionModel().selectFirst();
-
         pemilikComboBox.setConverter(new StringConverter<Customer>() {
             @Override
             public String toString(Customer c) {
@@ -97,7 +97,7 @@ public class RekeningBankTableController {
             noRekeningField.setText(baru.getNoRekening());
             pemilikComboBox.setValue(baru.getPemilik());
             saldoField.setText(String.valueOf(baru.getSaldo()));
-            mataUangComboBox.setValue(baru.getMataUang());
+            mataUangField.setText(baru.getMataUang());
             namaBankField.setText(baru.getNamaBank());
             cabangField.setText(baru.getCabang());
         });
@@ -112,12 +112,6 @@ public class RekeningBankTableController {
         } catch (SQLException e) {
             lblStatus.setText("Gagal memuat data: " + e.getMessage());
         }
-    }
-
-    @FXML
-    private void handleRefresh() {
-        refresh();
-        muatPemilik();
     }
 
     @FXML
@@ -198,18 +192,44 @@ public class RekeningBankTableController {
     private RekeningBank buatDariForm() {
         String noRekening = noRekeningField.getText().trim();
         Customer pemilik = pemilikComboBox.getValue();
-        String mataUang = mataUangComboBox.getValue();
+        String mataUang = mataUangField.getText().trim().toUpperCase(Locale.ROOT);
+        String saldoTeks = saldoField.getText().trim();
         String namaBank = namaBankField.getText().trim();
         String cabang = cabangField.getText().trim();
 
-        if (noRekening.isEmpty() || pemilik == null || mataUang == null || saldoField.getText().trim().isEmpty()
-                || namaBank.isEmpty() || cabang.isEmpty()) {
-            showAlert("Validasi", "Semua field wajib diisi!");
+        // Sebutkan field mana saja yang masih kosong (urutan sesuai form)
+        List<String> kosong = new ArrayList<>();
+        if (noRekening.isEmpty()) {
+            kosong.add("No. Rekening");
+        }
+        if (pemilik == null) {
+            kosong.add("Pemilik");
+        }
+        if (saldoTeks.isEmpty()) {
+            kosong.add("Saldo");
+        }
+        if (mataUang.isEmpty()) {
+            kosong.add("Mata Uang");
+        }
+        if (namaBank.isEmpty()) {
+            kosong.add("Nama Bank");
+        }
+        if (cabang.isEmpty()) {
+            kosong.add("Cabang");
+        }
+        if (!kosong.isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Validasi",
+                    "Field berikut wajib diisi:\n- " + String.join("\n- ", kosong));
+            return null;
+        }
+
+        if (!mataUang.matches("[A-Z]{3}")) {
+            showAlert("Validasi", "Mata uang harus 3 huruf (kode ISO), contoh: IDR, USD, MYR.");
             return null;
         }
         double saldo;
         try {
-            saldo = Double.parseDouble(saldoField.getText().trim());
+            saldo = Double.parseDouble(saldoTeks);
         } catch (NumberFormatException e) {
             showAlert("Validasi", "Saldo harus berupa angka!");
             return null;
@@ -232,7 +252,11 @@ public class RekeningBankTableController {
     }
 
     private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        showAlert(Alert.AlertType.INFORMATION, title, message);
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
@@ -244,7 +268,7 @@ public class RekeningBankTableController {
         noRekeningField.clear();
         pemilikComboBox.setValue(null);
         saldoField.clear();
-        mataUangComboBox.getSelectionModel().selectFirst();
+        mataUangField.clear();
         namaBankField.clear();
         cabangField.clear();
         rekeningBankTable.getSelectionModel().clearSelection();

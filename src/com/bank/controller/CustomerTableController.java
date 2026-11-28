@@ -1,9 +1,12 @@
 package com.bank.controller;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.bank.database.CustomerDAO;
 import com.bank.model.Customer;
+import com.bank.model.Person;
 import com.bank.model.Role;
 
 import javafx.collections.FXCollections;
@@ -18,6 +21,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.util.StringConverter;
 
 public class CustomerTableController {
     @FXML
@@ -34,6 +38,8 @@ public class CustomerTableController {
     private PasswordField passwordField;
     @FXML
     private ComboBox<Role> roleComboBox;
+    @FXML
+    private ComboBox<Person> personComboBox;
     @FXML
     private TableView<Customer> customerTable;
     @FXML
@@ -64,9 +70,42 @@ public class CustomerTableController {
         roleComboBox.setItems(FXCollections.observableArrayList(Role.values()));
         roleComboBox.getSelectionModel().select(Role.USER);
 
+        // Pilih person yang belum punya akun -> data dasarnya otomatis terisi, tinggal isi username/password/role
+        personComboBox.setConverter(new StringConverter<Person>() {
+            @Override
+            public String toString(Person p) {
+                return p == null ? "" : p.getKode() + " - " + p.getNama();
+            }
+
+            @Override
+            public Person fromString(String s) {
+                return null;
+            }
+        });
+        personComboBox.setOnShowing(e -> {
+            if (personComboBox.getValue() == null) {
+                muatPersonTanpaAkun();
+            }
+        });
+        personComboBox.valueProperty().addListener((obs, lama, baru) -> {
+            if (baru != null) {
+                customerTable.getSelectionModel().clearSelection();
+                kodeField.setText(baru.getKode());
+                namaField.setText(baru.getNama());
+                noHPField.setText(baru.getNoHP());
+                alamatField.setText(baru.getAlamat());
+                usernameField.clear();
+                passwordField.clear();
+                roleComboBox.getSelectionModel().select(Role.USER);
+                lblStatus.setText("Data person terisi otomatis. Lengkapi username, password, dan role lalu klik Submit.");
+            }
+        });
+        muatPersonTanpaAkun();
+
         // Klik baris -> isi form
         customerTable.getSelectionModel().selectedItemProperty().addListener((obs, lama, baru) -> {
             if (baru != null) {
+                personComboBox.getSelectionModel().clearSelection();
                 kodeField.setText(baru.getKode());
                 namaField.setText(baru.getNama());
                 noHPField.setText(baru.getNoHP());
@@ -86,8 +125,20 @@ public class CustomerTableController {
         }
     }
 
-    @FXML
-    private void handleRefresh() {
+    private void muatPersonTanpaAkun() {
+        if (personComboBox.getValue() != null) {
+            return;
+        }
+        try {
+            personComboBox.getItems().setAll(customerDAO.getPersonTanpaAkun());
+        } catch (SQLException e) {
+            lblStatus.setText("Gagal memuat daftar person: " + e.getMessage());
+        }
+    }
+
+    // Dipanggil otomatis oleh dashboard setiap kali tab ini dibuka kembali.
+    public void refresh() {
+        muatPersonTanpaAkun();
         try {
             data.setAll(customerDAO.getAll());
             lblStatus.setText(data.size() + " data customer diperbarui.");
@@ -105,9 +156,17 @@ public class CustomerTableController {
         customer.setRole(roleComboBox.getValue());
 
         try {
-            customerDAO.insert(customer);
+            Person dariPerson = personComboBox.getValue();
+            if (dariPerson != null) {
+                // Person sudah ada: cukup tambahkan akunnya (tabel customer), jangan buat person baru.
+                customer.setId(dariPerson.getId());
+                customerDAO.insertDariPerson(customer);
+            } else {
+                customerDAO.insert(customer);
+            }
             data.add(customer);
             clearForm();
+            muatPersonTanpaAkun();
             lblStatus.setText("Customer '" + customer.getNama() + "' berhasil ditambahkan.");
         } catch (SQLException e) {
             showAlert("Error", pesanError("menyimpan data", e));
@@ -177,15 +236,32 @@ public class CustomerTableController {
         String username = usernameField.getText().trim();
         String password = passwordField.getText();
 
-        if (roleComboBox.getValue() == null) {
-            showAlert("Validasi", "Pilih role customer.");
-            return null;
+        // Sebutkan field mana saja yang masih kosong (urutan sesuai form)
+        List<String> kosong = new ArrayList<>();
+        if (kode.isEmpty()) {
+            kosong.add("Kode");
         }
-        if (kode.isEmpty() || nama.isEmpty() || noHP.isEmpty() || alamat.isEmpty()
-                || username.isEmpty() || (passwordWajib && password.isEmpty())) {
-            showAlert("Validasi", passwordWajib
-                    ? "Semua field wajib diisi!"
-                    : "Kode, nama, no. HP, alamat, dan username wajib diisi; password boleh kosong jika tidak diubah.");
+        if (nama.isEmpty()) {
+            kosong.add("Nama");
+        }
+        if (noHP.isEmpty()) {
+            kosong.add("No. HP");
+        }
+        if (alamat.isEmpty()) {
+            kosong.add("Alamat");
+        }
+        if (username.isEmpty()) {
+            kosong.add("Username");
+        }
+        if (passwordWajib && password.isEmpty()) {
+            kosong.add("Password");
+        }
+        if (roleComboBox.getValue() == null) {
+            kosong.add("Role");
+        }
+        if (!kosong.isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Validasi",
+                    "Field berikut wajib diisi:\n- " + String.join("\n- ", kosong));
             return null;
         }
 
@@ -216,7 +292,11 @@ public class CustomerTableController {
     }
 
     private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        showAlert(Alert.AlertType.INFORMATION, title, message);
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
@@ -232,6 +312,7 @@ public class CustomerTableController {
         usernameField.clear();
         passwordField.clear();
         roleComboBox.getSelectionModel().select(Role.USER);
+        personComboBox.getSelectionModel().clearSelection();
         customerTable.getSelectionModel().clearSelection();
     }
 }

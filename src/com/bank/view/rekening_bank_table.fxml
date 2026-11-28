@@ -32,7 +32,7 @@
             <Label text="Saldo" GridPane.rowIndex="1" />
             <TextField fx:id="saldoField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label text="Mata Uang" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-            <ComboBox fx:id="mataUangComboBox" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <TextField fx:id="mataUangField" maxWidth="Infinity" promptText="Contoh: IDR, USD, MYR" GridPane.columnIndex="3" GridPane.rowIndex="1" />
             <Label text="Nama Bank" GridPane.rowIndex="2" />
             <TextField fx:id="namaBankField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <Label text="Cabang" GridPane.columnIndex="2" GridPane.rowIndex="2" />
@@ -43,8 +43,6 @@
          <children>
             <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleSubmit" text="Submit" />
             <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleUpdate" text="Update" />
-            <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleDelete" text="Delete" />
-            <Button mnemonicParsing="false" styleClass="btn-primary" onAction="#handleRefresh" text="Refresh" />
          </children>
       </HBox>
       <TableView fx:id="rekeningBankTable" VBox.vgrow="ALWAYS" />

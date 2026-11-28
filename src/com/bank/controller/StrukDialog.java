@@ -124,7 +124,7 @@ public final class StrukDialog {
         scroll.setStyle("-fx-background-color: white; -fx-background: white;");
 
         Scene scene = new Scene(scroll, 420, 720);
-        java.net.URL css = StrukDialog.class.getResource("/com/bank/view/style.css");
+        java.net.URL css = StrukDialog.class.getResource("/com/bank/style.css");
         if (css != null) {
             scene.getStylesheets().add(css.toExternalForm());
         }
@@ -288,7 +288,7 @@ public final class StrukDialog {
     private static HBox buatLogo() {
         HBox box = new HBox();
         box.setAlignment(Pos.CENTER);
-        java.net.URL url = StrukDialog.class.getResource("/com/bank/view/nexa-logo.png");
+        java.net.URL url = StrukDialog.class.getResource("/com/bank/nexa-logo.png");
         if (url != null) {
             ImageView logo = new ImageView(new Image(url.toExternalForm()));
             logo.setPreserveRatio(true);

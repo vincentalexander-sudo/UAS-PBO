@@ -1,6 +1,8 @@
 package com.bank.controller;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.bank.database.PersonDAO;
 import com.bank.model.Customer;
@@ -61,11 +63,6 @@ public class PersonTableController {
                 alamatField.setText(baru.getAlamat());
             }
         });
-        refresh();
-    }
-
-    @FXML
-    private void handleRefresh() {
         refresh();
     }
 
@@ -152,8 +149,22 @@ public class PersonTableController {
         String nama = namaField.getText().trim();
         String noHP = noHPField.getText().trim();
         String alamat = alamatField.getText().trim();
-        if (kode.isEmpty() || nama.isEmpty() || noHP.isEmpty() || alamat.isEmpty()) {
-            showAlert("Validasi", "Kode, nama, no. HP, dan alamat wajib diisi.");
+        // Sebutkan field mana saja yang masih kosong
+        List<String> kosong = new ArrayList<>();
+        if (kode.isEmpty()) {
+            kosong.add("Kode");
+        }
+        if (nama.isEmpty()) {
+            kosong.add("Nama");
+        }
+        if (noHP.isEmpty()) {
+            kosong.add("No. HP");
+        }
+        if (alamat.isEmpty()) {
+            kosong.add("Alamat");
+        }
+        if (!kosong.isEmpty()) {
+            showAlert("Validasi", "Field berikut wajib diisi:\n- " + String.join("\n- ", kosong));
             return null;
         }
         return new Customer(kode, nama, noHP, alamat, null, null);

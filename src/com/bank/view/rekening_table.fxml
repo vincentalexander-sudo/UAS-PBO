@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="560.0" prefWidth="900.0" spacing="12.0" stylesheets="@style.css"
+<VBox prefHeight="560.0" prefWidth="900.0" spacing="12.0" stylesheets="@../style.css"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.bank.controller.RekeningTableController">
     <padding>
@@ -24,7 +24,6 @@
             <children>
                 <Label text="Filter jenis:" />
                 <ComboBox fx:id="jenisComboBox" prefWidth="190.0" />
-                <Button mnemonicParsing="false" onAction="#handleRefresh" styleClass="btn-primary" text="Refresh" />
                 <Button mnemonicParsing="false" onAction="#handleDelete" styleClass="btn-primary" text="Hapus Rekening" />
             </children>
         </HBox>

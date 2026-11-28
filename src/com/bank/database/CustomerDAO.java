@@ -11,12 +11,10 @@ import java.util.List;
 import java.util.Locale;
 
 import com.bank.model.Customer;
+import com.bank.model.Person;
 import com.bank.model.Role;
 
 import org.mindrot.jbcrypt.BCrypt;
-
-// TM12 - Joined Table: Customer disimpan di dua tabel (person = parent, customer = child).
-// Semua operasi yang menyentuh kedua tabel dijalankan dalam satu transaksi database.
 public class CustomerDAO {
     private static final String SELECT_BASE = "SELECT p.id, p.kode, p.nama, p.no_hp, p.alamat, "
             + "c.username, c.role FROM person p JOIN customer c ON c.customer_id = p.id";
@@ -31,6 +29,24 @@ public class CustomerDAO {
                 ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 hasil.add(mapRow(rs, "id"));
+            }
+        }
+        return hasil;
+    }
+
+    // Person yang sudah ada di tabel person tetapi belum punya akun di tabel customer.
+    public List<Person> getPersonTanpaAkun() throws SQLException {
+        List<Person> hasil = new ArrayList<>();
+        String sql = "SELECT p.id, p.kode, p.nama, p.no_hp, p.alamat FROM person p "
+                + "WHERE NOT EXISTS (SELECT 1 FROM customer c WHERE c.customer_id = p.id) ORDER BY p.id";
+        try (Connection conn = PostgreSQLConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Customer c = new Customer(rs.getString("kode"), rs.getString("nama"),
+                        rs.getString("no_hp"), rs.getString("alamat"), null, null);
+                c.setId(rs.getInt("id"));
+                hasil.add(c);
             }
         }
         return hasil;
@@ -90,6 +106,40 @@ public class CustomerDAO {
                     try (ResultSet rs = ps.executeQuery()) {
                         rs.next();
                         customer.setId(rs.getInt(1));
+                    }
+                }
+                try (PreparedStatement ps = conn.prepareStatement(sqlCustomer)) {
+                    ps.setInt(1, customer.getId());
+                    ps.setString(2, customer.getUsername());
+                    ps.setString(3, BCrypt.hashpw(customer.getPassword(), BCrypt.gensalt()));
+                    ps.setString(4, customer.getRole().name());
+                    ps.executeUpdate();
+                }
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        }
+    }
+
+    // Membuat akun customer dari person yang SUDAH ada: baris person dipakai ulang (tidak dibuat baru),
+    // hanya baris child di tabel customer yang ditambahkan dengan id yang sama.
+    public void insertDariPerson(Customer customer) throws SQLException {
+        String sqlPerson = "UPDATE person SET kode = ?, nama = ?, no_hp = ?, alamat = ? WHERE id = ?";
+        String sqlCustomer = "INSERT INTO customer (customer_id, username, password, role) VALUES (?, ?, ?, ?)";
+
+        try (Connection conn = PostgreSQLConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = conn.prepareStatement(sqlPerson)) {
+                    ps.setString(1, customer.getKode());
+                    ps.setString(2, customer.getNama());
+                    ps.setString(3, customer.getNoHP());
+                    ps.setString(4, customer.getAlamat());
+                    ps.setInt(5, customer.getId());
+                    if (ps.executeUpdate() == 0) {
+                        throw new SQLException("Person dengan id " + customer.getId() + " tidak ditemukan.");
                     }
                 }
                 try (PreparedStatement ps = conn.prepareStatement(sqlCustomer)) {

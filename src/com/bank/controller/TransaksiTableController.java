@@ -1,6 +1,6 @@
 package com.bank.controller;
 
-import java.math.BigDecimal;                      // [BARU]
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
@@ -14,7 +14,7 @@ import com.bank.model.Customer;
 import com.bank.model.Role;
 import com.bank.model.Rekening;
 import com.bank.model.Transaksi;
-import com.bank.model.VirtualAccount;             // [BARU]
+import com.bank.model.VirtualAccount;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -31,7 +31,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.Window;                       // [BARU]
+import javafx.stage.Window;
 
 public class TransaksiTableController {
     @FXML
@@ -45,7 +45,7 @@ public class TransaksiTableController {
     @FXML
     private TextField mataUangField;
     @FXML
-    private TextField saldoField;                 // [BARU]
+    private TextField saldoField;
     @FXML
     private TextField beritaField;
     @FXML
@@ -95,18 +95,26 @@ public class TransaksiTableController {
         pengirimField.setEditable(false);
         pengirimField.setPromptText("Otomatis dari akun yang login");
         mataUangField.setPromptText("Mata uang rekening pengirim");
-        // [BARU] kolom saldo + penanda merah jika nominal melebihi saldo
+        // Kolom saldo + penanda merah jika nominal melebihi saldo
         saldoField.setEditable(false);
         saldoField.setPromptText("Saldo rekening pengirim");
         nominalField.textProperty().addListener((obs, lama, baru) -> tandaiNominal());
         jenisTransaksiComboBox.valueProperty().addListener((obs, lama, baru) -> tandaiNominal());
         namaBankTujuanField.textProperty().addListener((obs, lama, baru) -> tandaiNominal());
-        penerimaField.setPromptText("Masukkan nomor rekening tujuan");
-        namaPenerimaField.setPromptText("Masukkan nama penerima");
-        namaBankTujuanField.setPromptText("Contoh: MANDIRI");
         jenisTransaksiComboBox.setItems(FXCollections.observableArrayList(
                 "Transfer ke Rekening Bank", "Transfer ke Nexa Virtual Account"));
+
+        // Ganti jenis -> kosongkan isian tujuan dan sesuaikan teks bantuan
+        jenisTransaksiComboBox.valueProperty().addListener((obs, lama, baru) -> {
+            if (lama != null) {
+                penerimaField.clear();
+                namaPenerimaField.clear();
+                namaBankTujuanField.clear();
+            }
+            sesuaikanJenis();
+        });
         jenisTransaksiComboBox.getSelectionModel().selectFirst();
+        sesuaikanJenis();
 
         isiOtomatis();
     }
@@ -133,7 +141,6 @@ public class TransaksiTableController {
             return;
         }
 
-        // [UBAH] bagian sukses: tampilkan struk, bukan Alert teks
         String peringatan = null;
         try {
             refreshData();
@@ -152,7 +159,16 @@ public class TransaksiTableController {
         StrukDialog.tampilkan(owner, transaksi);
     }
 
-    // [BARU] Border nominal jadi merah jika nominal (+ biaya admin VA) melebihi saldo.
+    // Teks bantuan menyesuaikan jenis transaksi (bank vs virtual account/payment).
+    private void sesuaikanJenis() {
+        String jenis = jenisTransaksiComboBox.getValue();
+        boolean va = jenis != null && jenis.toLowerCase().contains("virtual account");
+        namaBankTujuanField.setPromptText(va ? "Contoh: GOPAY, OVO, DANA" : "Contoh: MANDIRI");
+        penerimaField.setPromptText(va ? "Masukkan nomor Virtual Account" : "Masukkan nomor rekening tujuan");
+        namaPenerimaField.setPromptText(va ? "Masukkan nama merchant / pemilik VA" : "Masukkan nama penerima");
+    }
+
+    // Border nominal jadi merah jika nominal (+ biaya admin VA) melebihi saldo.
     private void tandaiNominal() {
         boolean melebihi = false;
         if (rekeningPengirimAktif != null) {
@@ -171,7 +187,6 @@ public class TransaksiTableController {
         nominalField.setStyle(melebihi ? "-fx-border-color: #dc1f26; -fx-border-width: 1.5;" : "");
     }
 
-    // [BARU]
     private String formatUang(String mataUang, double nilai) {
         NumberFormat format = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"));
         format.setMinimumFractionDigits(2);
@@ -205,7 +220,7 @@ public class TransaksiTableController {
                 ? ""
                 : rekeningPengirimAktif.getNoRekening() + " - " + rekeningPengirimAktif.getNamaPemilik());
         mataUangField.setText(rekeningPengirimAktif == null ? "" : rekeningPengirimAktif.getMataUang());
-        // [BARU] tampilkan saldo customer
+        // Tampilkan saldo customer
         saldoField.setText(rekeningPengirimAktif == null
                 ? ""
                 : formatUang(rekeningPengirimAktif.getMataUang(), rekeningPengirimAktif.getSaldo()));
@@ -217,8 +232,8 @@ public class TransaksiTableController {
         tampilkanHistory();
     }
 
-    @FXML
-    private void handleRefresh() {
+    // Dipanggil otomatis oleh dashboard setiap kali tab ini dibuka kembali.
+    public void refresh() {
         try {
             refreshData();
             lblStatus.setText(data.size() + " data transaksi diperbarui.");
@@ -289,7 +304,7 @@ public class TransaksiTableController {
         Label note = new Label("Berita: " + berita);
         note.getStyleClass().add("history-detail");
         note.setWrapText(true);
-        Label bank = new Label("Bank tujuan: "
+        Label bank = new Label("Bank / Payment tujuan: "
                 + (transaksi.getNamaBankTujuan() == null || transaksi.getNamaBankTujuan().trim().isEmpty()
                         ? "-" : transaksi.getNamaBankTujuan()));
         bank.getStyleClass().add("history-detail");
@@ -340,7 +355,7 @@ public class TransaksiTableController {
         if (nominalField.getText().trim().isEmpty()) kosong.add("Nominal");
         if (noRekeningPenerima.isEmpty()) kosong.add("Rekening Penerima");
         if (namaPenerima.isEmpty()) kosong.add("Nama Penerima");
-        if (namaBankTujuan.isEmpty()) kosong.add("Nama Bank Tujuan");
+        if (namaBankTujuan.isEmpty()) kosong.add("Bank / Payment Tujuan");
         if (mataUang.isEmpty()) kosong.add("Mata Uang");
         if (!kosong.isEmpty()) {
             showAlert("Validasi", "Field wajib belum diisi:\n- " + String.join("\n- ", kosong));
@@ -386,7 +401,7 @@ public class TransaksiTableController {
         transaksi.setNamaBankTujuan(namaBankTujuan);
         transaksi.setMataUang(mataUang);
 
-        // [BARU] Transfer hanya boleh jika nominal (+ biaya admin bila ada) tidak melebihi saldo.
+        // Transfer hanya boleh jika nominal (+ biaya admin bila ada) tidak melebihi saldo.
         BigDecimal totalBayar = BigDecimal.valueOf(nominal).add(transaksi.getBiayaAdminDecimal());
         if (totalBayar.compareTo(BigDecimal.valueOf(pengirim.getSaldo())) > 0) {
             String pesan = "Saldo tidak cukup untuk melakukan transfer.\n\n"

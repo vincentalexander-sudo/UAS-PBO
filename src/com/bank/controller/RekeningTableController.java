@@ -74,11 +74,6 @@ public class RekeningTableController {
     }
 
     @FXML
-    private void handleRefresh() {
-        refresh();
-    }
-
-    @FXML
     private void handleDelete() {
         Rekening terpilih = rekeningTable.getSelectionModel().getSelectedItem();
         if (terpilih == null) {
