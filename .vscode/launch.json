@@ -6,7 +6,7 @@
             "name": "App (JavaFX)",
             "request": "launch",
             "mainClass": "App",
-            "vmArgs": "--module-path C:\\javafx-sdk\\javafx-sdk-26\\lib --add-modules javafx.controls,javafx.fxml"
+            "vmArgs": "--module-path C:\\javafx-sdk\\javafx-sdk-27\\lib --add-modules javafx.controls,javafx.fxml"
         }
     ]
 }

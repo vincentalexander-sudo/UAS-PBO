@@ -11,14 +11,14 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" prefWidth="460.0" spacing="14.0" styleClass="login-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bank.controller.LoginController">
+<VBox alignment="CENTER" prefWidth="460.0" spacing="14.0" styleClass="login-root" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bank.controller.LoginController">
    <padding>
       <Insets bottom="36.0" left="36.0" right="36.0" top="36.0" />
    </padding>
    <children>
       <ImageView fitHeight="150.0" fitWidth="270.0" preserveRatio="true" smooth="true" styleClass="login-logo">
          <image>
-            <Image url="@nexa-logo.png" />
+            <Image url="@../nexa-logo.png" />
          </image>
       </ImageView>
       <Label styleClass="login-title" text="Account Login" />
